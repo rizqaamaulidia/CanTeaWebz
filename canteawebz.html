@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CanTea - Segarnya Kebangetan!</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES: SUMMER POP PALETTE --- */
+        :root {
+            --primary: #FF8E72;     /* Coral Pink */
+            --primary-hover: #ff704d;
+            --secondary: #6CD4FF;   /* Sky Blue */
+            --accent: #FFD93D;      /* Sunny Yellow */
+            --bg-body: #FFFBF0;     /* Warm Cream */
+            --white: #ffffff;
+            --text-main: #2d3436;
+            --text-soft: #636e72;
+            
+            --font-head: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            
+            --shadow-soft: 0 10px 40px rgba(255, 142, 114, 0.15);
+            --shadow-hard: 4px 4px 0px var(--text-main);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.7;
+            font-size: 17px;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4, .btn-cta, .badge, .nav-link, .logo { font-family: var(--font-head); }
+        
+        h1 { line-height: 1; letter-spacing: -1.5px; font-weight: 800; }
+        h2.section-title { letter-spacing: -1px; font-weight: 700; }
+        p { color: var(--text-soft); font-weight: 400; }
+
+        /* --- ANIMASI --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Floating Shapes */
+        .shape { position: absolute; z-index: -1; opacity: 0.6; animation: float 6s ease-in-out infinite; }
+        .shape-1 { width: 100px; height: 100px; background: var(--secondary); border-radius: 50%; top: 10%; left: 5%; animation-delay: 0s; }
+        .shape-2 { width: 60px; height: 60px; background: var(--accent); border-radius: 10px; top: 20%; right: 10%; animation-delay: 1s; transform: rotate(45deg); }
+        .shape-3 { width: 150px; height: 150px; background: var(--primary); border-radius: 50%; bottom: 10%; left: 15%; animation-delay: 2s; opacity: 0.1; }
+        @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+
+        /* --- UTILITIES --- */
+        .section-padding { padding: 6rem 5%; position: relative; }
+        .text-center { text-align: center; }
+        
+        h2.section-title { font-size: 3rem; color: var(--text-main); margin-bottom: 0.5rem; position: relative; display: inline-block; }
+        h2.section-title::after {
+            content: ''; position: absolute; width: 100%; height: 12px; background: var(--accent);
+            bottom: 5px; left: 0; z-index: -1; border-radius: 10px; opacity: 0.6; transform: rotate(-1deg);
+        }
+
+        /* --- NEW EYE-CATCHING NAVBAR --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            /* Floating Style */
+            width: 90%; max-width: 1200px; margin: 20px auto 0 auto;
+            padding: 0.8rem 2rem; 
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            position: sticky; top: 20px; z-index: 1000;
+            border-radius: 50px; /* Pill Shape */
+            border: 2px solid rgba(255,255,255,0.6);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Soft Shadow lift */
+            transition: all 0.3s ease;
+        }
+
+        .logo { 
+            font-size: 1.8rem; color: var(--primary); font-weight: 800; letter-spacing: -1px; 
+            text-shadow: 2px 2px 0 var(--accent); /* Pop effect text */
+            cursor: pointer;
+        }
+        .logo span { color: var(--text-main); text-shadow: none; }
+        
+        .nav-links { display: flex; gap: 1rem; }
+        
+        .nav-link { 
+            text-decoration: none; color: var(--text-main); font-weight: 700; font-size: 1rem; 
+            font-family: var(--font-body);
+            padding: 8px 16px; border-radius: 20px; transition: 0.3s;
+        }
+        /* Hover effect jadi pill background */
+        .nav-link:hover { background: var(--secondary); color: white; transform: translateY(-2px); }
+
+        /* Cart Button di Nav */
+        .btn-nav-cart {
+            background-color: var(--text-main); color: var(--white); padding: 0.6rem 1.5rem;
+            border-radius: 50px; text-decoration: none; font-size: 1rem; border: none; cursor: pointer;
+            transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-family: var(--font-head);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .btn-nav-cart:hover { transform: scale(1.05); background-color: var(--primary); }
+
+        .cart-badge {
+            background: var(--accent); color: var(--text-main); border-radius: 50%; width: 20px; height: 20px;
+            display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; font-family: var(--font-body);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero { display: flex; align-items: center; min-height: 85vh; padding: 0 5%; position: relative; }
+        .hero-text { flex: 1; z-index: 2; }
+        .tagline { 
+            background: var(--secondary); color: white; padding: 6px 16px; border-radius: 30px; 
+            font-weight: 700; font-size: 0.85rem; display: inline-block; margin-bottom: 1.2rem;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.1); transform: rotate(-2deg); letter-spacing: 0.5px;
+            font-family: var(--font-body); text-transform: uppercase;
+        }
+        .hero-text h1 { font-size: 4.5rem; margin-bottom: 1rem; color: var(--text-main); }
+        .hero-text p { font-size: 1.25rem; margin-bottom: 2.5rem; max-width: 500px; line-height: 1.6; }
+        
+        .hero-img { flex: 1; display: flex; justify-content: center; position: relative; z-index: 1; }
+        .hero-blob {
+            position: absolute; width: 450px; height: 450px; background: var(--accent);
+            z-index: -1; border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: blobAnim 8s ease-in-out infinite; opacity: 0.8;
+        }
+        @keyframes blobAnim { 0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: scale(1); } 50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: scale(1.05); } }
+        
+        .hero-img img { width: 80%; max-width: 420px; border-radius: 40px; transform: rotate(5deg); box-shadow: var(--shadow-hard); border: 4px solid var(--text-main); }
+
+        /* --- BUTTON GLOBAL --- */
+        .btn-cta {
+            background-color: var(--text-main); color: var(--white); padding: 0.8rem 2.2rem;
+            border-radius: 50px; text-decoration: none; font-size: 1.1rem; border: none; cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;
+            display: inline-flex; align-items: center; gap: 8px; font-weight: 700;
+        }
+        .btn-cta:hover { transform: scale(1.05); background-color: var(--primary); box-shadow: 0 10px 20px rgba(255, 142, 114, 0.3); }
+
+        /* --- MARQUEE --- */
+        .marquee-wrapper {
+            background: var(--primary); padding: 1.5rem 0; transform: rotate(-2deg) scale(1.05);
+            margin: 4rem 0; border-top: 4px solid var(--text-main); border-bottom: 4px solid var(--text-main);
+        }
+        .marquee-text { 
+            white-space: nowrap; color: white; font-family: var(--font-head); font-size: 2.2rem; 
+            font-weight: 800; animation: marquee 20s linear infinite; text-shadow: 2px 2px 0 var(--text-main);
+            letter-spacing: -1px;
+        }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- STORY --- */
+        .story-section { 
+            background: white; display: flex; align-items: center; gap: 4rem; padding: 4rem; 
+            border-radius: 40px; margin: 0 5%; border: 3px solid var(--text-main);
+            box-shadow: 10px 10px 0 var(--secondary);
+        }
+        .story-img img { width: 100%; border-radius: 20px; border: 3px solid var(--text-main); }
+        .stat-box {
+            background: var(--bg-body); padding: 1.5rem; border-radius: 20px; text-align: center; border: 2px solid var(--text-main);
+            min-width: 120px; transition: 0.3s;
+        }
+        .stat-box:hover { transform: translateY(-5px); background: var(--accent); }
+        .stat-box h3 { font-size: 2.5rem; color: var(--primary); margin: 0; line-height: 1; font-weight: 800; }
+        .stat-box span { font-family: var(--font-body); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
+
+        /* --- PROCESS --- */
+        .process-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .process-card {
+            background: white; padding: 2.5rem; border-radius: 30px; text-align: center; position: relative;
+            border: 2px solid #eee; transition: 0.4s; overflow: hidden;
+        }
+        .process-card:hover { border-color: var(--primary); transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+        .p-icon { font-size: 3.5rem; margin-bottom: 1rem; display: block; filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.1)); }
+        
+        /* --- MENU --- */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; margin-top: 3rem; }
+        .card {
+            background: white; border-radius: 30px; overflow: hidden; border: 3px solid transparent;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        .card:hover { transform: translateY(-10px) scale(1.02); border-color: var(--accent); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        
+        .card-img-wrapper { height: 280px; overflow: hidden; position: relative; background: var(--bg-body); }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card:hover img { transform: scale(1.1) rotate(2deg); }
+        
+        .badge {
+            position: absolute; top: 15px; left: 15px; background: var(--accent); color: var(--text-main);
+            padding: 5px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; border: 2px solid var(--text-main);
+            z-index: 2; box-shadow: 3px 3px 0 rgba(0,0,0,0.1); font-family: var(--font-body); letter-spacing: 1px;
+        }
+        .card-info { padding: 1.5rem; text-align: center; }
+        .card-title { font-size: 1.5rem; margin-bottom: 0.5rem; cursor: pointer; color: var(--text-main); font-weight: 700; }
+        .card-price { color: var(--primary); font-weight: 700; font-size: 1.3rem; display: block; margin-bottom: 1rem; font-family: var(--font-body); }
+
+        /* --- FAQ --- */
+        .faq-item { 
+            background: white; margin-bottom: 1rem; border-radius: 20px; border: 2px solid #eee; overflow: hidden; 
+            transition: 0.3s;
+        }
+        .faq-item:hover { border-color: var(--secondary); }
+        .faq-question {
+            padding: 1.5rem; cursor: pointer; font-size: 1.2rem; font-weight: 700;
+            display: flex; justify-content: space-between; align-items: center; font-family: var(--font-head);
+        }
+        .faq-answer { padding: 0 1.5rem 1.5rem 1.5rem; display: none; color: var(--text-soft); }
+        .faq-item.active .faq-answer { display: block; border-top: 1px dashed #eee; padding-top: 1rem; }
+        .toggle-icon { width: 30px; height: 30px; background: var(--bg-body); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: 0.3s; font-family: sans-serif; }
+        .faq-item.active .toggle-icon { transform: rotate(135deg); background: var(--primary); color: white; }
+
+        /* --- NEWSLETTER --- */
+        .newsletter {
+            background: var(--primary); color: white; padding: 5rem 5%; text-align: center; margin-top: 6rem;
+            position: relative; overflow: hidden;
+        }
+        .newsletter::after {
+            content: ''; position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            background-image: radial-gradient(var(--white) 10%, transparent 10%); background-size: 20px 20px; opacity: 0.1;
+        }
+        .nl-btn {
+            background: var(--accent); color: var(--text-main); padding: 1rem 2.5rem; border-radius: 50px; 
+            border: 3px solid var(--text-main); font-weight: 700; cursor: pointer; transition: 0.3s;
+            box-shadow: 4px 4px 0 var(--text-main); margin-left: 10px; font-family: var(--font-head);
+        }
+        .nl-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--text-main); }
+        .nl-input { padding: 1rem 2rem; border-radius: 50px; border: none; width: 300px; outline: none; font-family: var(--font-body); }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(45, 52, 54, 0.7); backdrop-filter: blur(5px);
+            z-index: 1000; display: none; justify-content: center; align-items: center;
+            animation: fadeIn 0.3s;
+        }
+        .modal-box {
+            background: white; width: 95%; max-width: 900px; border-radius: 40px; overflow: hidden;
+            display: flex; flex-direction: column; position: relative; max-height: 90vh; overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2); animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .pm-content { display: flex; flex-wrap: wrap; }
+        .pm-img-col { flex: 1; min-width: 300px; background: var(--bg-body); display: flex; align-items: center; justify-content: center; padding: 2rem; }
+        .pm-img-col img { width: 80%; border-radius: 20px; transform: rotate(-3deg); border: 3px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .pm-info-col { flex: 1.3; padding: 3rem; }
+        .close-modal { 
+            position: absolute; top: 20px; right: 25px; font-size: 2rem; cursor: pointer; color: var(--text-main);
+            background: #eee; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.3s;
+        }
+        .close-modal:hover { background: var(--primary); color: white; transform: rotate(90deg); }
+
+        /* Qty Control */
+        .qty-wrapper { display: flex; align-items: center; gap: 15px; margin: 2rem 0; background: var(--bg-body); padding: 10px; border-radius: 20px; width: fit-content; }
+        .q-btn { width: 40px; height: 40px; border-radius: 12px; border: none; background: white; cursor: pointer; font-size: 1.2rem; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: 0.2s; font-family: var(--font-body); }
+        .q-btn:hover { background: var(--primary); color: white; }
+        .q-val { font-size: 1.5rem; font-weight: 700; width: 40px; text-align: center; font-family: var(--font-head); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        @media (max-width: 768px) {
+            nav { width: 95%; top: 10px; padding: 0.8rem 1.5rem; }
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 4rem; }
+            .hero-text h1 { font-size: 3rem; }
+            .story-section { flex-direction: column; padding: 2rem; }
+            .pm-content { flex-direction: column; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+
+    <nav>
+        <div class="logo">Can<span>Tea</span>.</div>
+        <div class="nav-links">
+            <a href="#story" class="nav-link">Story</a>
+            <a href="#menu" class="nav-link">Menu</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+        </div>
+        <button onclick="openCartModal()" class="btn-nav-cart">
+            Keranjang <span id="cart-badge" class="cart-badge">0</span>
+        </button>
+    </nav>
+
+    <section class="hero reveal">
+        <div class="hero-text">
+            <span class="tagline">✨ NEW ARRIVAL</span>
+            <h1>Ngeteh Cara Baru,<br>Lebih Seru!</h1>
+            <p>100% Daun teh asli + Buah segar + Cold Brew 12 Jam. Tanpa ribet, tinggal KREK langsung SEGER!</p>
+            <a href="#menu" class="btn-cta" style="background: var(--primary);">
+                Cobain Sekarang 🚀
+            </a>
+        </div>
+        <div class="hero-img">
+            <div class="hero-blob"></div>
+            <img src="https://i.pinimg.com/1200x/84/bf/38/84bf385e3dfd9e61d9a52c04a0e84745.jpg" alt="CanTea Product">
+        </div>
+    </section>
+
+    <div class="marquee-wrapper">
+        <div class="marquee-text">
+            🍋 LEMON ZEST • 🍵 MATCHA HEALING • 🍑 PEACH PERFECT • 🧊 100% COLD BREWED • 🌿 REAL TEA LEAVES •
+        </div>
+    </div>
+
+    <section id="story" class="section-padding reveal">
+        <div class="story-section">
+            <div class="story-img">
+                <img src="https://i.pinimg.com/1200x/7e/27/5d/7e275d1412e2384b43c3ad349da4c8c7.jpg" alt="Our Story">
+            </div>
+            <div class="story-text">
+                <h4 style="color: var(--primary);">👋 KENALAN YUK!</h4>
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Bukan Teh Kalengan Biasa.</h2>
+                <p style="margin-bottom: 2rem;">CanTea lahir dari rasa bosan sama teh kemasan yang isinya cuma "air gula". Kami pakai 100% daun teh asli dari dataran tinggi.</p>
+                
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <div class="stat-box">
+                        <h3>100%</h3>
+                        <span>Real Leaf</span>
+                    </div>
+                    <div class="stat-box">
+                        <h3>0%</h3>
+                        <span>Pengawet</span>
+                    </div>
+                    <div class="stat-box">
+                        <h3>12h</h3>
+                        <span>Cold Brew</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="section-padding reveal">
+        <div class="text-center">
+            <h2 class="section-title">Fresh Process 🌱</h2>
+            <p>Transparan dari kebun sampai ke tanganmu.</p>
+        </div>
+        <div class="process-container">
+            <div class="process-card">
+                <span class="p-icon">🍃</span>
+                <h3>Petik Pucuk</h3>
+                <p>3 pucuk daun teratas dipetik saat subuh.</p>
+            </div>
+            <div class="process-card">
+                <span class="p-icon">❄️</span>
+                <h3>Cold Brew</h3>
+                <p>12 Jam seduh air dingin. Rasa halus, 0 pahit.</p>
+            </div>
+            <div class="process-card">
+                <span class="p-icon">🍊</span>
+                <h3>Real Fruit</h3>
+                <p>Mixed dengan sari buah asli (Cold Pressed).</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section-padding reveal">
+        <div class="text-center">
+            <h2 class="section-title">Pilih Mood Kamu 🤩</h2>
+            <p>Stok terbatas tiap harinya!</p>
+        </div>
+
+        <div class="product-grid">
+            <div class="card" onclick="openProductModal('matcha')">
+                <div class="badge">BEST SELLER</div>
+                <div class="card-img-wrapper">
+                    <img src="https://i.pinimg.com/1200x/98/df/c6/98dfc61aac68dbbddb654b1b3538ef90.jpg">
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Matcha Healing</h3>
+                    <span class="card-price">Rp 25.000</span>
+                    <button class="btn-cta" style="width:100%; justify-content:center;">Beli +</button>
+                </div>
+            </div>
+            <div class="card" onclick="openProductModal('lemon')">
+                <div class="badge" style="background: var(--secondary);">SEGER POLL</div>
+                <div class="card-img-wrapper">
+                    <img src="https://i.pinimg.com/736x/3e/75/5c/3e755c88b2e2fd629d57c05d487b470a.jpg">
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Lemon Zest</h3>
+                    <span class="card-price">Rp 20.000</span>
+                    <button class="btn-cta" style="width:100%; justify-content:center;">Beli +</button>
+                </div>
+            </div>
+            <div class="card" onclick="openProductModal('peach')">
+                <div class="badge" style="background: var(--primary); color: white;">SWEET</div>
+                <div class="card-img-wrapper">
+                    <img src="https://i.pinimg.com/1200x/ef/71/12/ef71126bc1d72a2433c5f5291e370500.jpg">
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Peach Perfect</h3>
+                    <span class="card-price">Rp 22.000</span>
+                    <button class="btn-cta" style="width:100%; justify-content:center;">Beli +</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section-padding reveal">
+        <div class="text-center" style="margin-bottom: 3rem;">
+            <h2 class="section-title">Sering Ditanya 🤔</h2>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Apakah Halal? <div class="toggle-icon">+</div></div>
+                <div class="faq-answer">100% Halal! Bahan yang dipakai hanya Teh, Buah, dan Gula tebu asli.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Tahan berapa lama? <div class="toggle-icon">+</div></div>
+                <div class="faq-answer">Suhu ruang 4-6 jam. Di kulkas (Chiller) bisa 5-7 hari karena tanpa pengawet.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Pengiriman ke mana aja? <div class="toggle-icon">+</div></div>
+                <div class="faq-answer">Jabodetabek Instant/Sameday. Luar kota pakai Paxel Cold Chain.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter reveal">
+        <h2>Dapetin Promo Spesial! 🎁</h2>
+        <p>Diskon khusus buat pelanggan setia CanTea.</p>
+        <div style="margin-top: 2rem;">
+            <input type="email" placeholder="Email kamu..." class="nl-input">
+            <button class="nl-btn">Join Club</button>
+        </div>
+    </section>
+
+    <footer style="background: var(--text-main); color: var(--white); padding: 4rem 5%; text-align: center; margin-top: 0;">
+        <h2 class="logo" style="margin-bottom: 1rem;">Can<span>Tea</span>.</h2>
+        <p style="opacity: 0.6;">&copy; 2024 CanTea Indonesia. Keep it Fresh!</p>
+    </footer>
+
+    <div id="productModal" class="modal-overlay" onclick="closeModalOnOutside(event)">
+        <div class="modal-box">
+            <div class="close-modal" onclick="closeModal('productModal')">×</div>
+            <div class="pm-content">
+                <div class="pm-img-col">
+                    <img id="pm-img" src="" alt="">
+                </div>
+                <div class="pm-info-col">
+                    <h2 id="pm-title" style="font-size: 2.5rem; margin-bottom: 0.5rem;">Title</h2>
+                    <h3 id="pm-price" style="color: var(--primary); margin-bottom: 1.5rem;">Rp 0</h3>
+                    <p id="pm-desc" style="margin-bottom: 2rem;">Desc</p>
+                    
+                    <div class="qty-wrapper">
+                        <button class="q-btn" onclick="adjustModalQty(-1)">-</button>
+                        <span id="pm-qty-display" class="q-val">1</span>
+                        <button class="q-btn" onclick="adjustModalQty(1)">+</button>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                        <span style="font-size: 1.2rem; font-weight: 700;">Total: <span id="pm-total-display" style="color: var(--primary);">Rp 0</span></span>
+                        <button class="btn-cta" onclick="addToCartFromModal()">Masuk Keranjang 🛒</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal-overlay" onclick="closeModalOnOutside(event)">
+        <div class="modal-box" style="max-width: 600px; padding: 3rem;">
+            <div class="close-modal" onclick="closeModal('cartModal')">×</div>
+            <h2 style="text-align: center; margin-bottom: 2rem;">Keranjang Kamu 🛒</h2>
+            <div id="cart-items" style="max-height: 300px; overflow-y: auto;"></div>
+            
+            <div style="border-top: 2px dashed #eee; margin-top: auto; padding-top: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                    <h3>Total Bayar:</h3>
+                    <h3 id="cart-grand-total" style="color: var(--primary);">Rp 0</h3>
+                </div>
+                <button class="btn-cta" style="width: 100%; justify-content: center;" onclick="checkoutWA()">Checkout WhatsApp 📲</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA PRODUK (Update: Image URLs disamakan dengan HTML) ---
+        const products = {
+            'matcha': { name: "Matcha Healing", price: 25000, desc: "Perpaduan Matcha Kyoto premium + Susu segar. Creamy tapi gak bikin eneg.", img: "https://i.pinimg.com/1200x/98/df/c6/98dfc61aac68dbbddb654b1b3538ef90.jpg" },
+            'lemon': { name: "Lemon Zest", price: 20000, desc: "Teh hitam pekat + Lemon asli. Asem segernya nonjok banget!", img: "https://i.pinimg.com/736x/3e/75/5c/3e755c88b2e2fd629d57c05d487b470a.jpg" },
+            'peach': { name: "Peach Perfect", price: 22000, desc: "Teh hijau wangi + Buah persik manis. Mood booster seharian.", img: "https://i.pinimg.com/1200x/ef/71/12/ef71126bc1d72a2433c5f5291e370500.jpg" }
+        };
+
+        // --- STATE ---
+        let cart = {}; 
+        let currentProduct = null;
+        let currentQty = 1;
+
+        // --- SCROLL ANIMATION (INTERACTIVE) ---
+        window.addEventListener('scroll', reveal);
+        function reveal(){
+            var reveals = document.querySelectorAll('.reveal');
+            for(var i = 0; i < reveals.length; i++){
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150;
+                if(revealtop < windowheight - revealpoint){
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        reveal(); // Trigger once on load
+
+        // --- MODAL LOGIC ---
+        function openProductModal(id) {
+            currentProduct = id; currentQty = 1;
+            const p = products[id];
+            document.getElementById('pm-img').src = p.img;
+            document.getElementById('pm-title').innerText = p.name;
+            document.getElementById('pm-price').innerText = formatRupiah(p.price);
+            document.getElementById('pm-desc').innerText = p.desc;
+            updateCalc();
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        function adjustModalQty(val) {
+            if(currentQty + val >= 1) {
+                currentQty += val;
+                updateCalc();
+            }
+        }
+
+        function updateCalc() {
+            document.getElementById('pm-qty-display').innerText = currentQty;
+            const total = products[currentProduct].price * currentQty;
+            document.getElementById('pm-total-display').innerText = formatRupiah(total);
+        }
+
+        function addToCartFromModal() {
+            cart[currentProduct] = (cart[currentProduct] || 0) + currentQty;
+            closeModal('productModal');
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const list = document.getElementById('cart-items');
+            list.innerHTML = "";
+            let grandTotal = 0;
+            let count = 0;
+
+            for(const [key, qty] of Object.entries(cart)) {
+                if(qty > 0) {
+                    const p = products[key];
+                    const total = p.price * qty;
+                    grandTotal += total;
+                    count += qty;
+                    list.innerHTML += `
+                    <div style="display:flex; justify-content:space-between; margin-bottom:1rem; border-bottom:1px solid #eee; padding-bottom:1rem;">
+                        <div>
+                            <div style="font-weight:bold; font-family:var(--font-head);">${p.name}</div>
+                            <div style="font-size:0.9rem; color:#888;">${qty} x ${formatRupiah(p.price)}</div>
+                        </div>
+                        <div style="font-weight:bold; color:var(--primary); font-family:var(--font-body);">${formatRupiah(total)}</div>
+                    </div>`;
+                }
+            }
+            if(count === 0) list.innerHTML = "<p style='text-align:center; color:#999;'>Keranjang masih kosong.</p>";
+            
+            document.getElementById('cart-grand-total').innerText = formatRupiah(grandTotal);
+            document.getElementById('cart-badge').innerText = count;
+        }
+
+        function checkoutWA() {
+            if(Object.keys(cart).length === 0) return alert("Keranjang kosong!");
+            let msg = "Halo CanTea, saya mau pesan:%0A";
+            let total = 0;
+            for(const [key, qty] of Object.entries(cart)) {
+                if(qty > 0) {
+                    const sub = products[key].price * qty;
+                    total += sub;
+                    msg += `- ${products[key].name} (${qty}x) : ${formatRupiah(sub)}%0A`;
+                }
+            }
+            msg += `%0ATotal: ${formatRupiah(total)}`;
+            window.open(`https://wa.me/628123456789?text=${msg}`);
+        }
+
+        // --- UTILS ---
+        function toggleFaq(el) { el.classList.toggle('active'); }
+        function openCartModal() { document.getElementById('cartModal').style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function closeModalOnOutside(e) { if(e.target.classList.contains('modal-overlay')) e.target.style.display = 'none'; }
+        function formatRupiah(n) { return 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+    </script>
+</body>
+</html>
